@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whittle — the word-shrinking game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">WHITTLE</div>
+  <div class="stats">
+    <span class="stat">Score <strong id="stat-score">0</strong></span>
+    <span class="stat">Hearts <strong id="stat-hearts" class="hearts">♥♥♥</strong></span>
+    <span class="stat">Log <strong id="stat-log">– / 3</strong></span>
+  </div>
+</header>
+
+<main>
+  <section id="screen-start" class="screen">
+    <h1 class="game-title">WHITTLE</h1>
+    <p class="tagline">The word game where you win by taking letters away.</p>
+    <div class="howto panel">
+      <h2>How to play</h2>
+      <p><strong>The twist:</strong> every word game you know asks you to build words up.
+      Whittle carves them down. You are handed a seven-letter log — say <b>PLANETS</b> —
+      and whittle it, one snip at a time, down to a nub.</p>
+      <ol>
+        <li><b>Snip</b> — click any one letter to cut it away.</li>
+        <li><b>Rebuild</b> — click the letters that are left to arrange them into a shorter
+        real word: PLANETS, snip the E, and the rest is <b>PLANTS</b>.</li>
+        <li><b>Whittle it</b> — press the button (or Enter). A real word scores its length
+        squared, so PLANTS is worth 36. A made-up word costs a heart — you have three.</li>
+        <li><b>Keep carving</b> — whittle the new word again: PLANTS → PLANT → PANT → ANT → AT.
+        Reach two letters or fewer for a <b>+50 nub bonus</b>, or bank the log whenever
+        you like and take the next one.</li>
+      </ol>
+      <p><strong>Controls:</strong> mouse, or keyboard — type letters to place them,
+      Backspace takes one back, Enter whittles, Esc clears the tray.
+      Stuck? A hint names a good snip for 30 points.</p>
+      <p>Three logs a round. How small can you carve them?</p>
+    </div>
+    <button id="btn-start" class="big-btn">Start whittling</button>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="chain" class="chain" aria-label="Words carved so far on this log"></div>
+    <div class="panel bench-panel">
+      <div class="panel-label" id="bench-label">The log — click a letter to snip it away</div>
+      <div id="bench" class="tiles"></div>
+      <div class="snip-row">
+        <span>Snipped:</span>
+        <span id="snipped-slot" class="snipped-slot">—</span>
+        <button id="btn-unsnip" class="mini-btn" hidden>Undo snip</button>
+      </div>
+    </div>
+    <div class="panel tray-panel">
+      <div class="panel-label">Your word — click bench letters to build it; click a letter here to put it back</div>
+      <div id="tray" class="tiles tray"></div>
+    </div>
+    <div id="message" class="message info" role="status"></div>
+    <div class="controls">
+      <button id="btn-check" class="big-btn">✓ Whittle it</button>
+      <button id="btn-clear" class="btn">Clear tray</button>
+      <button id="btn-hint" class="btn">Hint (−30)</button>
+      <button id="btn-bank" class="btn">Bank log &amp; next</button>
+    </div>
+    <div id="gain-pop" class="gain-pop" hidden>+36</div>
+  </section>
+
+  <section id="screen-over" class="screen" hidden>
+    <h1 class="game-title" id="over-title">Round over</h1>
+    <p class="final-score">Final score <strong id="final-score">0</strong></p>
+    <p class="rating" id="final-rating"></p>
+    <div id="final-chains" class="panel chains-panel"></div>
+    <button id="btn-again" class="big-btn">Play again</button>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
